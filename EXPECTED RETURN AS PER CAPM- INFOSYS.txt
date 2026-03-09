@@ -1,0 +1,130 @@
+# EXPECTED RETURN AS PER CAPM OF INFOSYS FROM 1/2/2022 TO 1/2/2023
+
+import yfinance as yf
+import pandas as pd
+import numpy as np
+
+start = "2022-02-01"
+end = "2023-02-01"
+
+# Download data
+stock = yf.download("INFY.NS", start=start, end=end)
+market = yf.download("^CRSLDX", start=start, end=end)
+
+print("Stock data rows:", len(stock))
+print("Market data rows:", len(market))
+
+# Calculate returns
+stock["Ri"] = (stock["Close"] - stock["Close"].shift(1)) / stock["Close"].shift(1) * 100
+market["Rm"] = (market["Close"] - market["Close"].shift(1)) / market["Close"].shift(1) * 100
+
+# Combine datasets
+df = pd.concat([stock["Ri"], market["Rm"]], axis=1)
+df = df.dropna()
+
+# Means
+mean_Ri = df["Ri"].mean()
+mean_Rm = df["Rm"].mean()
+
+# Deviations
+df["Ri_dev"] = df["Ri"] - mean_Ri
+df["Rm_dev"] = df["Rm"] - mean_Rm
+
+# Covariance
+df["product"] = df["Ri_dev"] * df["Rm_dev"]
+n = len(df)
+covariance = df["product"].sum() / (n - 1)
+
+# Variance
+df["Rm_sq"] = df["Rm_dev"] ** 2
+variance_Rm = df["Rm_sq"].sum() / n
+
+# Beta
+beta = covariance / variance_Rm
+
+# Risk free rate (constant 7%)
+Rf = 7
+
+# CAPM Expected Return
+expected_return = Rf + beta * (mean_Rm - Rf)
+
+print("\n----- RESULTS -----\n")
+
+print("Trading days:", n)
+print("Mean Ri:", mean_Ri)
+print("Mean Rm:", mean_Rm)
+
+print("\nCovariance (Ri,Rm):", covariance)
+
+print("\nBeta:", beta)
+
+print("\nRisk Free Rate (Rf):", Rf)
+
+print("\nExpected Return (CAPM):", expected_return)
+
+
+
+
+# EXPECTED RETURN AS PER CAPM OF INFOSYS FROM 1/2/2025 TO 1/2/2026
+
+import yfinance as yf
+import pandas as pd
+import numpy as np
+
+start = "2025-02-01"
+end = "2026-02-01"
+
+# Download data
+stock = yf.download("INFY.NS", start=start, end=end)
+market = yf.download("^CRSLDX", start=start, end=end)
+
+print("Stock data rows:", len(stock))
+print("Market data rows:", len(market))
+
+# Calculate returns
+stock["Ri"] = (stock["Close"] - stock["Close"].shift(1)) / stock["Close"].shift(1) * 100
+market["Rm"] = (market["Close"] - market["Close"].shift(1)) / market["Close"].shift(1) * 100
+
+# Combine datasets
+df = pd.concat([stock["Ri"], market["Rm"]], axis=1)
+df = df.dropna()
+
+# Means
+mean_Ri = df["Ri"].mean()
+mean_Rm = df["Rm"].mean()
+
+# Deviations
+df["Ri_dev"] = df["Ri"] - mean_Ri
+df["Rm_dev"] = df["Rm"] - mean_Rm
+
+# Covariance
+df["product"] = df["Ri_dev"] * df["Rm_dev"]
+n = len(df)
+covariance = df["product"].sum() / (n - 1)
+
+# Variance
+df["Rm_sq"] = df["Rm_dev"] ** 2
+variance_Rm = df["Rm_sq"].sum() / n
+
+# Beta
+beta = covariance / variance_Rm
+
+# Risk free rate (constant 7%)
+Rf = 7
+
+# CAPM Expected Return
+expected_return = Rf + beta * (mean_Rm - Rf)
+
+print("\n----- RESULTS -----\n")
+
+print("Trading days:", n)
+print("Mean Ri:", mean_Ri)
+print("Mean Rm:", mean_Rm)
+
+print("\nCovariance (Ri,Rm):", covariance)
+
+print("\nBeta:", beta)
+
+print("\nRisk Free Rate (Rf):", Rf)
+
+print("\nExpected Return (CAPM):", expected_return)
